@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>G 4 Group</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #25D366;
+            --secondary: #128C7E;
+            --dark: #075E54;
+            --bg: #f0f2f5;
+            --card-bg: #ffffff;
+            --text: #333;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            padding-bottom: 90px; /* Extra padding for bottom navbar */
+        }
+
+        /* Header */
+        header {
+            background-color: var(--secondary);
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        h1 { font-size: 1.5rem; }
+
+        /* BOTTOM NAVBAR */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: white;
+            padding: 15px 20px;
+            box-shadow: 0 -2px 15px rgba(0,0,0,0.05);
+            display: flex;
+            justify-content: center;
+            z-index: 999;
+        }
+
+        .add-btn {
+            background-color: var(--dark);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            max-width: 400px;
+            justify-content: center;
+            font-size: 1rem;
+            box-shadow: 0 4px 10px rgba(7, 94, 84, 0.3);
+        }
+
+        .add-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* OFFICIAL CHANNEL SECTION */
+        .official-container {
+            max-width: 1200px;
+            margin: 20px auto 10px;
+            padding: 0 15px;
+        }
+
+        .section-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #666;
+            margin-bottom: 10px;
+            padding-left: 5px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .official-card {
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center; /* Center vertically */
+            justify-content: flex-start; /* Left Align */
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            text-decoration: none;
+            border-left: 4px solid var(--primary);
+            gap: 15px;
+        }
+
+        .official-img {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            border: 1px solid #eee;
+            object-fit: cover;
+            flex-shrink: 0;
+        }
+
+        .official-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .official-info h3 {
+            font-size: 1rem;
+            margin: 0;
+            color: var(--dark);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .followers-text {
+            font-size: 0.8rem;
+            color: #777;
+            margin-top: 2px;
+        }
+
+        /* GROUPS LIST */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 12px;
+        }
+
+        /* CARD (Join Button Right Side) */
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            transition: 0.3s;
+            display: flex;
+            flex-direction: row;
+            align-items: center;
+            padding: 12px;
+            justify-content: space-between;
+        }
+
+        .card-left {
+            display: flex;
+            align-items: center;
+            flex-grow: 1;
+            overflow: hidden;
+        }
+
+        .card-img {
+            width: 55px;
+            height: 55px;
+            min-width: 55px;
+            object-fit: cover;
+            background-color: #eee;
+            border-radius: 50%;
+            margin-right: 12px;
+            border: 1px solid #f0f0f0;
+        }
+
+        .group-name {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--dark);
+            line-height: 1.2;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin-right: 10px;
+        }
+
+        .join-btn {
+            background: #e8f5e9;
+            color: var(--dark);
+            text-decoration: none;
+            padding: 8px 18px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            white-space: nowrap;
+            flex-shrink: 0;
+            border: 1px solid var(--primary);
+            transition: 0.2s;
+        }
+        
+        .join-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: 0.3s;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 400px;
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #777;
+        }
+
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: 500; }
+        .form-control { width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 1rem; }
+        
+        .submit-btn {
+            width: 100%;
+            background: var(--dark);
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+        }
+
+        .loader { font-size: 0.8rem; color: var(--secondary); margin-top: 5px; display: none; }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1><i class="fa-brands fa-whatsapp"></i> G 4 Group </h1>
+    </header>
+
+    <!-- OFFICIAL CHANNEL SECTION -->
+    <div class="official-container">
+        <h2 class="section-title">Official Channel</h2>
+        <a href="https://whatsapp.com/channel/0029VbBvEI50rGiETBewfE0y" target="_blank" class="official-card" id="channel-link">
+            <!-- Image Left -->
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/WhatsApp.svg/1200px-WhatsApp.svg.png" class="official-img" id="channel-img" alt="Channel">
+            
+            <div class="official-info">
+                <h3 id="channel-name">Official Channel <i class="fa-solid fa-circle-check" style="color: #25D366; font-size: 0.9rem;"></i></h3>
+                <!-- Small text followers under name -->
+                <div class="followers-text" id="12K Followrs">12K followers</div>
+            </div>
+        </a>
+    </div>
+
+    <div class="container" id="groups-container">
+        <div style="width: 100%; text-align: center; grid-column: 1/-1; padding: 20px;">Loading data...</div>
+    </div>
+
+    <!-- BOTTOM NAVBAR -->
+    <div class="bottom-nav">
+        <button class="add-btn" onclick="openModal()">
+            <i class="fa-solid fa-plus"></i> Add Group
+        </button>
+    </div>
+
+    <!-- Modal Form -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <i class="fa-solid fa-times close-modal" onclick="closeModal()"></i>
+            <h2>New Group</h2>
+            <br>
+            
+            <form id="addGroupForm">
+                <div class="form-group">
+                    <label>Group Link</label>
+                    <input type="url" id="groupLink" class="form-control" placeholder="Paste WhatsApp link here..." required>
+                    <div id="fetchLoader" class="loader">Fetching info...</div>
+                </div>
+
+                <div class="form-group">
+                    <label>Group Name</label>
+                    <input type="text" id="groupName" class="form-control" placeholder="Type name manually if fetch fails" required>
+                </div>
+
+                <input type="hidden" id="groupImage">
+
+                <button type="submit" class="submit-btn">Publish</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Firebase SDKs -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-app.js";
+        import { 
+            getFirestore, 
+            collection, 
+            addDoc, 
+            onSnapshot, 
+            doc, 
+            updateDoc, 
+            increment, 
+            query, 
+            orderBy,
+            getDocs,
+            where
+        } from "https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore.js";
+
+        // CONFIGURATION
+        const firebaseConfig = {
+            apiKey: "AIzaSyBKaESw_dwTI4gQrzI5zM-5gn35P9sW8dY",
+            authDomain: "musawar-saeed-digital.firebaseapp.com",
+            databaseURL: "https://musawar-saeed-digital-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "musawar-saeed-digital",
+            storageBucket: "musawar-saeed-digital.firebasestorage.app",
+            messagingSenderId: "866027351520",
+            appId: "1:866027351520:web:c886c3a23e2d7bc062cf85",
+            measurementId: "G-FT0EG7FJ8S"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+        const collectionName = "whatsapp_groups";
+
+        const form = document.getElementById('addGroupForm');
+        const container = document.getElementById('groups-container');
+        const linkInput = document.getElementById('groupLink');
+        const defaultImage = "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6b/WhatsApp.svg/1200px-WhatsApp.svg.png";
+
+        // 1. READ DATA
+        const q = query(collection(db, collectionName), orderBy("createdAt", "desc"));
+        
+        onSnapshot(q, (snapshot) => {
+            container.innerHTML = "";
+
+            if(snapshot.empty) {
+                container.innerHTML = "<p style='text-align:center; width:100%; grid-column:1/-1;'>No groups found.</p>";
+            } else {
+                snapshot.forEach((docSnap) => {
+                    const data = docSnap.data();
+                    const id = docSnap.id;
+
+                    const card = document.createElement('div');
+                    card.className = 'card';
+                    card.innerHTML = `
+                        <div class="card-left">
+                            <img src="${data.image || defaultImage}" class="card-img" alt="Icon" onerror="this.src='${defaultImage}'">
+                            <div class="group-name">${escapeHtml(data.name)}</div>
+                        </div>
+                        <a href="${data.link}" target="_blank" class="join-btn" id="btn-${id}">Join</a>
+                    `;
+
+                    // Click Tracking
+                    const joinBtn = card.querySelector(`#btn-${id}`);
+                    joinBtn.addEventListener('click', () => updateStats(id, 'clicks'));
+
+                    // View Tracking
+                    let hoverTimer;
+                    card.addEventListener('mouseenter', () => {
+                        hoverTimer = setTimeout(() => updateStats(id, 'views'), 1000); 
+                    });
+                    card.addEventListener('mouseleave', () => clearTimeout(hoverTimer));
+
+                    container.appendChild(card);
+                });
+            }
+        });
+
+        // 2. FETCH META FOR GROUP
+        let fetchTimeout;
+        linkInput.addEventListener('input', () => {
+            clearTimeout(fetchTimeout);
+            const url = linkInput.value;
+            if(url.length < 10) return;
+
+            document.getElementById('fetchLoader').style.display = 'block';
+            
+            fetchTimeout = setTimeout(() => {
+                fetchMeta(url);
+            }, 800);
+        });
+
+        async function fetchMeta(url) {
+            const nameInput = document.getElementById('groupName');
+            const imageInput = document.getElementById('groupImage');
+            const loader = document.getElementById('fetchLoader');
+
+            try {
+                const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`;
+                const response = await fetch(proxyUrl);
+                
+                if(!response.ok) throw new Error("Network response was not ok");
+
+                const htmlText = await response.text();
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(htmlText, "text/html");
+
+                const ogTitle = doc.querySelector('meta[property="og:title"]')?.content;
+                const ogImage = doc.querySelector('meta[property="og:image"]')?.content;
+
+                if(ogTitle) nameInput.value = ogTitle;
+                if(ogImage) imageInput.value = ogImage;
+                
+            } catch (err) {
+                console.log("Auto-fetch skipped (CORS/Network)");
+            } finally {
+                loader.style.display = 'none';
+            }
+        }
+
+        // 3. FETCH OFFICIAL CHANNEL STATS
+        async function updateChannelInfo() {
+            const channelUrl = "https://whatsapp.com/channel/0029VbBvEI50rGiETBewfE0y";
+            const imgEl = document.getElementById('channel-img');
+            const nameEl = document.getElementById('channel-name');
+            const followEl = document.getElementById('12K Followers');
+
+            try {
+                const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(channelUrl)}`;
+                const response = await fetch(proxyUrl);
+                const htmlText = await response.text();
+                
+                const parser = new DOMParser();
+                const doc = parser.parseFromString(htmlText, "text/html");
+
+                // Get Real Data
+                const ogImage = doc.querySelector('meta[property="og:image"]')?.content;
+                const ogTitle = doc.querySelector('meta[property="og:title"]')?.content;
+                const ogDesc = doc.querySelector('meta[property="og:description"]')?.content; 
+
+                if(ogImage) imgEl.src = ogImage;
+                if(ogTitle) nameEl.innerHTML = `${ogTitle} <i class="fa-solid fa-circle-check" style="color: #25D366; font-size: 0.9rem;"></i>`;
+
+                // Logic to extract follower count
+                let followers = "1.2M+ Followers"; 
+                if(ogDesc && ogDesc.includes("followers")) {
+                    followers = ogDesc.split('•')[0].trim(); // Extract "12K followers" part
+                }
+                
+                followEl.innerText = followers;
+
+            } catch(e) {
+                followEl.innerText = "1.2M+ Followers";
+            }
+        }
+        
+        // Run channel fetch on load
+        updateChannelInfo();
+
+        // 4. SUBMIT FORM
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const submitBtn = document.querySelector('.submit-btn');
+            submitBtn.textContent = "Checking...";
+            submitBtn.disabled = true;
+
+            const name = document.getElementById('groupName').value;
+            const link = document.getElementById('groupLink').value;
+            const image = document.getElementById('groupImage').value;
+
+            try {
+                // DUPLICATE CHECK
+                const qCheck = query(collection(db, collectionName), where("link", "==", link));
+                const querySnapshot = await getDocs(qCheck);
+
+                if (!querySnapshot.empty) {
+                    alert("This group link is already listed!");
+                    submitBtn.textContent = "Publish";
+                    submitBtn.disabled = false;
+                    return;
+                }
+
+                // Add Doc
+                submitBtn.textContent = "Saving...";
+                await addDoc(collection(db, collectionName), {
+                    name: name,
+                    link: link,
+                    image: image, 
+                    views: 0,
+                    clicks: 0,
+                    createdAt: new Date().toISOString() 
+                });
+                
+                closeModal();
+                form.reset();
+                document.getElementById('groupImage').value = "";
+                alert("Success!");
+            } catch (error) {
+                console.error("Firebase Error:", error);
+                alert("Error: " + error.message);
+            } finally {
+                submitBtn.textContent = "Publish";
+                submitBtn.disabled = false;
+            }
+        });
+
+        // 5. STATS UPDATE
+        async function updateStats(docId, field) {
+            const ref = doc(db, collectionName, docId);
+            try { await updateDoc(ref, { [field]: increment(1) }); } catch(e) {}
+        }
+
+        // UTILS
+        function escapeHtml(text) {
+            if (!text) return text;
+            return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+        }
+
+        window.openModal = () => document.getElementById('modalOverlay').classList.add('active');
+        window.closeModal = () => document.getElementById('modalOverlay').classList.remove('active');
+        document.getElementById('modalOverlay').addEventListener('click', (e) => {
+            if(e.target.id === 'modalOverlay') closeModal();
+        });
+    </script>
+</body>
+</html>
